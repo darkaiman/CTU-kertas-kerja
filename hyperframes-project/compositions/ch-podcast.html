@@ -1,0 +1,29 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Color Emoji'; src: url('assets/fonts/NotoColorEmoji.ttf'); }
+    #root { position:absolute; inset:0; overflow:hidden; }
+    #podcast-flood { position:absolute; inset:0; background:#FFD23F; transform-origin:0 50%; }
+    #podcast-txt { position:absolute; left:140px; top:360px; color:#0B0D17; font-family: Poppins, 'Noto Color Emoji', sans-serif; }
+    #podcast-k { font: 600 34px 'JetBrains Mono', monospace; letter-spacing:.14em; }
+    #podcast-h { margin-top:8px; font: 400 124px/1 'Archivo Black', sans-serif; letter-spacing:-.02em; }
+    #podcast-s { margin-top:22px; font: 600 46px Poppins, 'Noto Color Emoji', sans-serif; }
+  </style>
+  <div id="root" data-composition-id="ch-podcast" data-width="1920" data-height="1080">
+    <div id="podcast-flood"></div>
+    <div id="podcast-txt">
+      <div id="podcast-k">BAHAGIAN 1</div>
+      <div id="podcast-h">MINI PODCAST</div>
+      <div id="podcast-s">Sembang santai tentang FOMO ☕</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#podcast-flood", { scaleX:0 }, { scaleX:1, duration:0.4, ease:"power3.inOut" }, 0);
+    tl.fromTo("#podcast-k", { opacity:0, x:-30 }, { opacity:1, x:0, duration:0.4, ease:"expo.out" }, 0.3);
+    tl.fromTo("#podcast-h", { opacity:0, filter:"blur(10px)", scale:1.08 }, { opacity:1, filter:"blur(0px)", scale:1, duration:0.22, ease:"power4.out" }, 0.4);
+    tl.fromTo("#podcast-s", { opacity:0, y:18 }, { opacity:1, y:0, duration:0.5, ease:"expo.out" }, 0.7);
+    tl.to("#podcast-txt", { opacity:0, x:-60, filter:"blur(8px)", duration:0.25, ease:"power3.in" }, 2.35);
+    tl.to("#podcast-flood", { xPercent:100, duration:0.35, ease:"power3.in" }, 2.45);
+    window.__timelines["ch-podcast"] = tl;
+  </script>
+</template>

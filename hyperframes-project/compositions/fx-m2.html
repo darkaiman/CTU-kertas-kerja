@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Color Emoji'; src: url('assets/fonts/NotoColorEmoji.ttf'); }
+    #root { position:absolute; inset:0; overflow:visible; pointer-events:none; }
+    .rx { position:absolute; }
+    .rx-in { display:inline-flex; align-items:center; gap:14px; transform-origin:50% 60%; white-space:nowrap; }
+    .rx-emo { font: 400 calc(var(--fs) * 1.5)/1 'Noto Color Emoji'; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+    .rx-txt { font: 400 var(--fs)/1 'Archivo Black', sans-serif; color: var(--c); letter-spacing:.01em;
+      -webkit-text-stroke: calc(var(--fs) * .09) #0B0D17; paint-order: stroke fill;
+      text-shadow: 0 calc(var(--fs) * .1) 0 #0B0D17; }
+    .sticker .rx-in { background: var(--c); padding: 12px 26px 14px; border-radius: 20px; box-shadow: 0 10px 0 rgba(11,13,23,.55); }
+    .sticker .rx-txt { color:#0B0D17; -webkit-text-stroke:0; text-shadow:none; }
+    .lab { position:absolute; left:64px; top:56px; }
+    .lab-in { display:inline-flex; align-items:center; gap:16px; background:rgba(11,13,23,.82); padding:14px 24px 14px 18px;
+      border-radius:14px; border-left:8px solid #FF3D57; }
+    .lab-k { font: 600 28px 'JetBrains Mono', monospace; color:#FFD23F; letter-spacing:.08em; }
+    .lab-t { font: 700 34px Poppins, 'Noto Color Emoji', sans-serif; color:#fff; }
+    .qcard { position:absolute; }
+    .qc-in { background:rgba(255,255,255,.96); color:#11131F; border-radius:22px; padding:24px 30px 26px;
+      box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .qc-k { font: 600 28px 'JetBrains Mono', monospace; color:#FF3D57; letter-spacing:.08em; }
+    .qc-t { margin-top:8px; font: 700 40px/1.22 Poppins, 'Noto Color Emoji', sans-serif; }
+    .qc-t em { font-style:normal; color:#FF3D57; }
+    .cap { position:absolute; left:0; right:0; bottom:92px; text-align:center; }
+    .cap-in { display:inline-block; padding:8px 22px 10px; border-radius:14px; background:rgba(11,13,23,.55);
+      font: 800 54px/1.15 Poppins, 'Noto Color Emoji', sans-serif; color:#fff; letter-spacing:.005em; }
+    .cap-in .w { display:inline-block; margin:0 .13em; }
+    .cap-in .hl { color:#FFD23F; }
+  </style>
+  <div id="root" data-composition-id="fx-m2" data-width="1920" data-height="1080">
+    <div id="fx-m2-r0" class="clip rx plain" data-start="85.5" data-duration="1.6" data-track-index="2" data-layout-allow-overflow style="left:860px; top:80px; --c:#FFD23F; --rot:-6deg; --fs:60px"><div class="rx-in" id="fx-m2-ri0"><span class="rx-emo">😄</span></div></div>
+    <div id="fx-m2-r1" class="clip rx sticker" data-start="106.1" data-duration="2.0" data-track-index="2" data-layout-allow-overflow style="left:1180px; top:70px; --c:#4DE8FF; --rot:5deg; --fs:50px"><div class="rx-in" id="fx-m2-ri1"><span class="rx-emo">👀</span><span class="rx-txt">KAD APA TU?</span></div></div>
+    <div id="fx-m2-r2" class="clip rx sticker" data-start="130.1" data-duration="2.4" data-track-index="2" data-layout-allow-overflow style="left:1120px; top:60px; --c:#FFD23F; --rot:-3deg; --fs:46px"><div class="rx-in" id="fx-m2-ri2"><span class="rx-emo">🤔</span><span class="rx-txt">FOMO ATAU MINAT?</span></div></div>
+    <div id="fx-m2-r3" class="clip rx plain" data-start="155.9" data-duration="1.9" data-track-index="2" data-layout-allow-overflow style="left:110px; top:70px; --c:#FF3D57; --rot:-8deg; --fs:66px"><div class="rx-in" id="fx-m2-ri3"><span class="rx-emo">🤣</span><span class="rx-txt">LOL</span></div></div>
+    <div id="fx-m2-r4" class="clip rx plain" data-start="177.9" data-duration="1.6" data-track-index="2" data-layout-allow-overflow style="left:820px; top:90px; --c:#FFD23F; --rot:-6deg; --fs:60px"><div class="rx-in" id="fx-m2-ri4"><span class="rx-emo">😂</span></div></div>
+    <div id="fx-m2-r5" class="clip rx sticker" data-start="182.7" data-duration="2.2" data-track-index="2" data-layout-allow-overflow style="left:1240px; top:60px; --c:#FFD23F; --rot:4deg; --fs:48px"><div class="rx-in" id="fx-m2-ri5"><span class="rx-emo">🤔</span><span class="rx-txt">HMMM...</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+tl.fromTo("#fx-m2-ri0", {scale:0, rotation:-25, opacity:0}, {scale:1, rotation:-6, opacity:1, duration:0.42, ease:"back.out(2.4)"}, 85.5);    tl.to("#fx-m2-ri0", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 86.9);    tl.fromTo("#fx-m2-ri1", {scale:2.6, opacity:0, filter:"blur(10px)"}, {scale:1, opacity:1, filter:"blur(0px)", rotation:5, duration:0.24, ease:"power4.out"}, 106.1);    tl.fromTo("#fx-m2-ri1", {x:0}, {x:10, duration:0.035, yoyo:true, repeat:5, ease:"none"}, 106.333);    tl.to("#fx-m2-ri1", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 107.9);    tl.fromTo("#fx-m2-ri2", {y:-160, opacity:0, rotation:0}, {y:0, opacity:1, rotation:-3, duration:0.6, ease:"bounce.out"}, 130.1);    tl.to("#fx-m2-ri2", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 132.3);    tl.fromTo("#fx-m2-ri3", {scale:2.6, opacity:0, filter:"blur(10px)"}, {scale:1, opacity:1, filter:"blur(0px)", rotation:-8, duration:0.24, ease:"power4.out"}, 155.9);    tl.fromTo("#fx-m2-ri3", {x:0}, {x:10, duration:0.035, yoyo:true, repeat:5, ease:"none"}, 156.133);    tl.to("#fx-m2-ri3", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 157.6);    tl.fromTo("#fx-m2-ri4", {scale:0, rotation:-25, opacity:0}, {scale:1, rotation:-6, opacity:1, duration:0.42, ease:"back.out(2.4)"}, 177.9);    tl.to("#fx-m2-ri4", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 179.3);    tl.fromTo("#fx-m2-ri5", {y:40, opacity:0, scale:0.8}, {y:0, opacity:1, scale:1, rotation:4, duration:0.5, ease:"expo.out"}, 182.7);    tl.to("#fx-m2-ri5", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 184.7);
+    window.__timelines["fx-m2"] = tl;
+  </script>
+</template>

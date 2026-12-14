@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Color Emoji'; src: url('assets/fonts/NotoColorEmoji.ttf'); }
+    #root { position:absolute; inset:0; overflow:visible; pointer-events:none; }
+    .rx { position:absolute; }
+    .rx-in { display:inline-flex; align-items:center; gap:14px; transform-origin:50% 60%; white-space:nowrap; }
+    .rx-emo { font: 400 calc(var(--fs) * 1.5)/1 'Noto Color Emoji'; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+    .rx-txt { font: 400 var(--fs)/1 'Archivo Black', sans-serif; color: var(--c); letter-spacing:.01em;
+      -webkit-text-stroke: calc(var(--fs) * .09) #0B0D17; paint-order: stroke fill;
+      text-shadow: 0 calc(var(--fs) * .1) 0 #0B0D17; }
+    .sticker .rx-in { background: var(--c); padding: 12px 26px 14px; border-radius: 20px; box-shadow: 0 10px 0 rgba(11,13,23,.55); }
+    .sticker .rx-txt { color:#0B0D17; -webkit-text-stroke:0; text-shadow:none; }
+    .lab { position:absolute; left:64px; top:56px; }
+    .lab-in { display:inline-flex; align-items:center; gap:16px; background:rgba(11,13,23,.82); padding:14px 24px 14px 18px;
+      border-radius:14px; border-left:8px solid #FF3D57; }
+    .lab-k { font: 600 28px 'JetBrains Mono', monospace; color:#FFD23F; letter-spacing:.08em; }
+    .lab-t { font: 700 34px Poppins, 'Noto Color Emoji', sans-serif; color:#fff; }
+    .qcard { position:absolute; }
+    .qc-in { background:rgba(255,255,255,.96); color:#11131F; border-radius:22px; padding:24px 30px 26px;
+      box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .qc-k { font: 600 28px 'JetBrains Mono', monospace; color:#FF3D57; letter-spacing:.08em; }
+    .qc-t { margin-top:8px; font: 700 40px/1.22 Poppins, 'Noto Color Emoji', sans-serif; }
+    .qc-t em { font-style:normal; color:#FF3D57; }
+    .cap { position:absolute; left:0; right:0; bottom:92px; text-align:center; }
+    .cap-in { display:inline-block; padding:8px 22px 10px; border-radius:14px; background:rgba(11,13,23,.55);
+      font: 800 54px/1.15 Poppins, 'Noto Color Emoji', sans-serif; color:#fff; letter-spacing:.005em; }
+    .cap-in .w { display:inline-block; margin:0 .13em; }
+    .cap-in .hl { color:#FFD23F; }
+  </style>
+  <div id="root" data-composition-id="fx-m1" data-width="1920" data-height="1080">
+    <div id="fx-m1-r0" class="clip rx plain" data-start="33.4" data-duration="1.7" data-track-index="2" data-layout-allow-overflow style="left:1640px; top:80px; --c:#FFD23F; --rot:-6deg; --fs:64px"><div class="rx-in" id="fx-m1-ri0"><span class="rx-emo">🤔</span></div></div>
+    <div id="fx-m1-r3" class="clip rx sticker" data-start="164.2" data-duration="2.4" data-track-index="2" data-layout-allow-overflow style="left:1120px; top:60px; --c:#FFD23F; --rot:-4deg; --fs:46px"><div class="rx-in" id="fx-m1-ri3"><span class="rx-emo">📢</span><span class="rx-txt">PESANAN PENTING!</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+tl.fromTo("#fx-m1-ri0", {scale:0, rotation:-25, opacity:0}, {scale:1, rotation:-6, opacity:1, duration:0.42, ease:"back.out(2.4)"}, 33.4);    tl.to("#fx-m1-ri0", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 34.9);    tl.fromTo("#fx-m1-ri3", {scale:2.6, opacity:0, filter:"blur(10px)"}, {scale:1, opacity:1, filter:"blur(0px)", rotation:-4, duration:0.24, ease:"power4.out"}, 164.2);    tl.fromTo("#fx-m1-ri3", {x:0}, {x:10, duration:0.035, yoyo:true, repeat:5, ease:"none"}, 164.433);    tl.to("#fx-m1-ri3", {scale:0.6, opacity:0, duration:0.18, ease:"power2.in"}, 166.4);
+    window.__timelines["fx-m1"] = tl;
+  </script>
+</template>

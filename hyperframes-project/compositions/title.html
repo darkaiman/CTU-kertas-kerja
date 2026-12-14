@@ -1,0 +1,56 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Color Emoji'; src: url('assets/fonts/NotoColorEmoji.ttf'); }
+    #root { position:absolute; inset:0; overflow:hidden; background:#0B0D17; color:#fff;
+      font-family: Poppins, 'Noto Color Emoji', sans-serif; }
+    #tt-bg { position:absolute; inset:0;
+      background: radial-gradient(1000px 700px at 50% 45%, rgba(255,61,87,.28), transparent 62%), #0B0D17; }
+    #tt-center { position:absolute; left:0; right:0; top:250px; text-align:center; }
+    #tt-kicker { font: 600 30px 'JetBrains Mono', monospace; letter-spacing:.14em; color:#FFD23F; }
+    #tt-word { margin-top:6px; font: 400 330px/1 'Archivo Black', sans-serif; letter-spacing:-.02em; }
+    #tt-word span { display:inline-block; }
+    #tt-word .o { color:#FF3D57; }
+    #tt-sub { margin-top:18px; font: 600 50px/1.2 Poppins, sans-serif; }
+    #tt-sub em { font-style:normal; color:#FFD23F; }
+    #tt-tags { margin-top:26px; font: 500 30px 'JetBrains Mono', monospace; color:#AEB3CC; letter-spacing:.06em; }
+    .nt { position:absolute; padding:18px 26px; border-radius:22px; background:rgba(255,255,255,.96); color:#11131F;
+      font: 600 30px Poppins, 'Noto Color Emoji', sans-serif; box-shadow:0 20px 50px rgba(0,0,0,.45); white-space:nowrap; }
+    .nt small { display:block; font: 600 22px Poppins, sans-serif; color:#7A7F99; letter-spacing:.04em; margin-bottom:2px; }
+    #tt-n1 { left:90px; top:90px; }
+    #tt-n2 { left:1340px; top:130px; }
+    #tt-n3 { left:130px; top:820px; }
+    #tt-n4 { left:1310px; top:800px; }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="tt-bg"></div>
+    <div id="tt-n1" class="nt"><small data-layout-ignore>TIKTOK · baru sahaja</small>🔥 Barang ni tengah VIRAL!</div>
+    <div id="tt-n2" class="nt"><small data-layout-ignore>WHATSAPP · 1 min lalu</small>👀 5 kawan anda dah beli</div>
+    <div id="tt-n3" class="nt"><small data-layout-ignore>SHOP · 2 min lalu</small>⏰ Stok tinggal 2 unit sahaja!</div>
+    <div id="tt-n4" class="nt"><small data-layout-ignore>INSTAGRAM · 3 min lalu</small>😱 Semua orang dah pergi...</div>
+    <div id="tt-center">
+      <div id="tt-kicker">PROJEK KERTAS KERJA · CTU</div>
+      <div id="tt-word"><span id="tt-l1">F</span><span id="tt-l2" class="o">O</span><span id="tt-l3">M</span><span id="tt-l4" class="o">O</span></div>
+      <div id="tt-sub">Minat sebenar, atau <em>sekadar ikut trend?</em></div>
+      <div id="tt-tags">PODCAST · EKSPERIMEN SOSIAL · SURVEY</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // notifications ping in around the frame: the feeling of FOMO
+    [["#tt-n1",0.05,-60],["#tt-n2",0.35,60],["#tt-n3",0.65,-60],["#tt-n4",0.95,60]].forEach(([s,t,x]) => {
+      tl.fromTo(s, { opacity:0, x:x, scale:0.85 }, { opacity:1, x:0, scale:1, duration:0.5, ease:"back.out(1.6)" }, t);
+    });
+    tl.fromTo("#tt-kicker", { opacity:0, scale:1.18 }, { opacity:1, scale:1, duration:0.6, ease:"expo.out" }, 0.9);
+    ["#tt-l1","#tt-l2","#tt-l3","#tt-l4"].forEach((s,i) => {
+      tl.fromTo(s, { opacity:0, scale:2.4, y:-40, filter:"blur(12px)" },
+        { opacity:1, scale:1, y:0, filter:"blur(0px)", duration:0.32, ease:"power4.out" }, 1.15 + i*0.09);
+    });
+    tl.fromTo("#tt-word", { x:0 }, { x:14, duration:0.04, yoyo:true, repeat:5, ease:"none" }, 1.5);
+    tl.fromTo("#tt-sub", { opacity:0, filter:"blur(8px)" }, { opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out" }, 1.85);
+    tl.fromTo("#tt-tags", { opacity:0, y:14 }, { opacity:1, y:0, duration:0.45, ease:"power3.out" }, 2.2);
+    // exit: everything blurs out
+    tl.to(["#tt-n1","#tt-n2","#tt-n3","#tt-n4"], { opacity:0, scale:0.9, duration:0.2, ease:"power2.in", stagger:0.03 }, 4.35);
+    tl.to("#tt-center", { opacity:0, scale:1.08, filter:"blur(14px)", duration:0.25, ease:"power3.in" }, 4.5);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

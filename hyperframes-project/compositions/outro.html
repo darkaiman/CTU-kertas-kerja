@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Color Emoji'; src: url('assets/fonts/NotoColorEmoji.ttf'); }
+    #root { position:absolute; inset:0; overflow:hidden; background:#0B0D17; color:#fff;
+      font-family: Poppins, 'Noto Color Emoji', sans-serif; }
+    #ou-bg { position:absolute; inset:0;
+      background: radial-gradient(900px 640px at 80% 20%, rgba(46,230,166,.16), transparent 62%),
+                  radial-gradient(900px 700px at 10% 90%, rgba(255,61,87,.18), transparent 60%), #0B0D17; }
+    /* part 1: checklist */
+    #ou-a { position:absolute; inset:0; }
+    #ou-a-k { position:absolute; left:140px; top:110px; font: 600 30px 'JetBrains Mono', monospace; letter-spacing:.1em; color:#FFD23F; }
+    #ou-a-h { position:absolute; left:140px; top:160px; width:1640px; font: 400 92px/1.05 'Archivo Black', sans-serif; letter-spacing:-.02em; }
+    #ou-a-h em { font-style:normal; color:#FF3D57; }
+    #ou-list { position:absolute; left:140px; top:410px; width:1500px; }
+    .ck { display:flex; align-items:center; gap:30px; margin-bottom:30px; font: 600 46px/1.2 Poppins, sans-serif; }
+    .ck .box { width:64px; height:64px; flex:none; border-radius:16px; background:#2EE6A6; color:#0B0D17;
+      display:flex; align-items:center; justify-content:center; font: 400 44px 'Archivo Black', sans-serif; }
+    .ck .pct { margin-left:auto; font: 600 30px 'JetBrains Mono', monospace; color:#8A8FAD; }
+    #ou-a-note { position:absolute; left:140px; top:930px; font: 500 30px 'JetBrains Mono', monospace; color:#8A8FAD; }
+    /* part 2: value */
+    #ou-b { position:absolute; inset:0; }
+    #ou-b-q { position:absolute; left:200px; right:200px; top:300px; text-align:center;
+      font: 600 64px/1.3 Poppins, sans-serif; }
+    #ou-b-q em { font-style:normal; color:#2EE6A6; }
+    #ou-b-src { position:absolute; left:0; right:0; top:640px; text-align:center; font: 500 34px 'JetBrains Mono', monospace; color:#FFD23F; letter-spacing:.06em; }
+    /* part 3: thanks */
+    #ou-c { position:absolute; inset:0; }
+    #ou-c-h { position:absolute; left:0; right:0; top:330px; text-align:center; font: 400 150px/1 'Archivo Black', sans-serif; letter-spacing:-.02em; }
+    #ou-c-h em { font-style:normal; color:#FF3D57; }
+    #ou-c-s { position:absolute; left:0; right:0; top:540px; text-align:center; font: 600 44px Poppins, sans-serif; color:#C9CCE0; }
+    #ou-c-g { position:absolute; left:0; right:0; top:640px; text-align:center; font: 500 32px 'JetBrains Mono', monospace; color:#FFD23F; letter-spacing:.08em; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080" data-composition-variables='[{"id":"credit","type":"string","label":"Credit line (nama kumpulan / ahli)","default":"PROJEK KERTAS KERJA CTU"}]'>
+    <div id="ou-bg"></div>
+    <section id="ou-a" class="clip" data-start="0" data-duration="8.5" data-track-index="1">
+      <div id="ou-a-k">🛒 SEBELUM TEKAN “BELI”…</div>
+      <div id="ou-a-h">Tanya diri dulu: <em>minat</em> atau <em>FOMO?</em></div>
+      <div id="ou-list">
+        <div class="ck" id="ou-c1"><div class="box">✓</div>Adakah saya akan menggunakannya?<span class="pct">41.4%</span></div>
+        <div class="ck" id="ou-c2"><div class="box">✓</div>Adakah saya sudah fikir lama sebelum membeli?<span class="pct">34.5%</span></div>
+        <div class="ck" id="ou-c3"><div class="box">✓</div>Mampu tanpa ganggu belanja penting?<span class="pct">20.7%</span></div>
+        <div class="ck" id="ou-c4"><div class="box">✓</div>Kalau tak viral, adakah saya masih nak?<span class="pct">3.4%</span></div>
+      </div>
+      <div id="ou-a-note">% = soalan paling membantu responden (survey, n = 29)</div>
+    </section>
+    <section id="ou-b" class="clip" data-start="8.5" data-duration="5.5" data-track-index="1">
+      <div id="ou-b-q">Berbelanjalah secara <em>sederhana</em>:<br>tidak boros, tidak kedekut.</div>
+      <div id="ou-b-src">— rujuk Surah Al-Furqan, 25:67</div>
+    </section>
+    <section id="ou-c" class="clip" data-start="14" data-duration="5" data-track-index="1">
+      <div id="ou-c-h">Terima <em>kasih!</em></div>
+      <div id="ou-c-s">Kerana sudi menonton 🙏</div>
+      <div id="ou-c-g" data-var-text="credit">PROJEK KERTAS KERJA CTU</div>
+    </section>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ou-a-k", { opacity:0 }, { opacity:1, duration:0.3 }, 0.1);
+    tl.fromTo("#ou-a-h", { opacity:0, filter:"blur(8px)" }, { opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out" }, 0.25);
+    ["#ou-c1","#ou-c2","#ou-c3","#ou-c4"].forEach((s,i) => {
+      tl.fromTo(s, { opacity:0, x:-40 }, { opacity:1, x:0, duration:0.5, ease:"expo.out" }, 1.0 + i*0.7);
+      tl.fromTo(s + " .box", { scale:0, rotation:-30 }, { scale:1, rotation:0, duration:0.45, ease:"back.out(2.4)" }, 1.1 + i*0.7);
+    });
+    tl.fromTo("#ou-a-note", { opacity:0 }, { opacity:1, duration:0.4 }, 4.0);
+    tl.to("#ou-a > *", { opacity:0, filter:"blur(10px)", duration:0.22, ease:"power2.in" }, 8.2);
+    tl.fromTo("#ou-b-q", { opacity:0, y:24 }, { opacity:1, y:0, duration:0.7, ease:"expo.out" }, 8.65);
+    tl.fromTo("#ou-b-src", { opacity:0 }, { opacity:1, duration:0.5 }, 9.4);
+    tl.to(["#ou-b-q","#ou-b-src"], { opacity:0, filter:"blur(10px)", duration:0.22, ease:"power2.in" }, 13.7);
+    tl.fromTo("#ou-c-h", { opacity:0, scale:1.6, filter:"blur(12px)" }, { opacity:1, scale:1, filter:"blur(0px)", duration:0.35, ease:"power4.out" }, 14.15);
+    tl.fromTo("#ou-c-s", { opacity:0, y:16 }, { opacity:1, y:0, duration:0.5, ease:"power3.out" }, 14.6);
+    tl.fromTo("#ou-c-g", { opacity:0 }, { opacity:1, duration:0.5 }, 15.0);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

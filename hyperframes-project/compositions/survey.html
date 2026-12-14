@@ -1,0 +1,273 @@
+<template>
+  <style>
+    @font-face { font-family: 'Noto Color Emoji'; src: url('assets/fonts/NotoColorEmoji.ttf'); }
+    #root { position:absolute; inset:0; background:#0B0D17; overflow:hidden;
+      font-family: Poppins, 'Noto Color Emoji', sans-serif; color:#F4F5FA; }
+    #sv-bg { position:absolute; inset:0;
+      background: radial-gradient(900px 600px at 85% 15%, rgba(255,61,87,.22), transparent 60%),
+                  radial-gradient(800px 700px at 10% 95%, rgba(124,198,255,.16), transparent 60%), #0B0D17; }
+    .card { position:absolute; inset:0; }
+    .inner { position:absolute; inset:0; padding:110px 120px 90px; display:flex; gap:80px; }
+    .kicker { position:absolute; left:120px; top:56px; font: 600 28px 'JetBrains Mono', monospace; letter-spacing:.08em; color:#FFD23F; }
+    .left { width:720px; flex:none; position:relative; padding-top:20px; }
+    .q { font: 600 40px/1.28 Poppins, sans-serif; color:#fff; }
+    .big { margin-top:36px; font: 400 200px/0.9 'Archivo Black', sans-serif; color:#FF3D57; letter-spacing:-.03em; }
+    .big small { font-size:96px; margin-left:6px; }
+    .biglabel { margin-top:14px; font: 400 34px/1.3 Poppins, sans-serif; color:#C9CCE0; }
+    .biglabel b { color:#fff; font-weight:700; }
+    .sticker { display:inline-block; margin-top:44px; padding:14px 26px; border-radius:18px;
+      background:var(--sc); color:#0B0D17; font: 400 46px 'Archivo Black', sans-serif;
+      box-shadow: 0 12px 0 rgba(0,0,0,.35); white-space:nowrap; }
+    .sticker .emo { font-family:'Noto Color Emoji'; margin-right:12px; }
+    .bars { flex:1; display:flex; flex-direction:column; justify-content:center; gap:34px; }
+    .row { display:grid; grid-template-columns: 1fr 120px; grid-template-rows:auto 26px; column-gap:22px; row-gap:10px; }
+    .rlabel { grid-column:1 / 3; font: 500 28px/1.25 Poppins, sans-serif; color:#AEB3CC; }
+    .rtrack { height:26px; border-radius:13px; background:rgba(255,255,255,.08); overflow:hidden; }
+    .rfill { height:100%; width:100%; border-radius:13px; background:#4A5170; transform-origin:0 50%; }
+    .rval { font: 700 30px/26px Poppins, sans-serif; color:#AEB3CC; text-align:right; }
+    .row.on .rlabel { color:#fff; font-weight:700; }
+    .row.on .rfill { background:linear-gradient(90deg,#FF3D57,#FF8A3D); }
+    .row.on .rval { color:#FF6B5A; }
+    .n { font: 500 28px 'JetBrains Mono', monospace; color:#8A8FAD; text-align:right; }
+    /* intro */
+    #sv-intro { position:absolute; inset:0; }
+    #sv-intro-txt { position:absolute; left:140px; top:250px; width:900px; }
+    #sv-intro-k { font: 600 28px 'JetBrains Mono', monospace; color:#FFD23F; letter-spacing:.08em; }
+    #sv-intro-h { margin-top:22px; font: 400 104px/1.02 'Archivo Black', sans-serif; letter-spacing:-.02em; }
+    #sv-intro-h em { font-style:normal; color:#FF3D57; }
+    #sv-intro-s { margin-top:30px; font: 500 34px/1.35 Poppins, sans-serif; color:#C9CCE0; }
+    #sv-phone { position:absolute; left:1240px; top:70px; width:430px; height:930px; border-radius:58px;
+      background:#05060B; box-shadow: 0 0 0 10px #22263A, 0 40px 80px rgba(0,0,0,.6); overflow:hidden; }
+    #sv-phone video { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+  </style>
+  <div id="root" data-composition-id="survey" data-width="1920" data-height="1080">
+    <div id="sv-bg"></div>
+    <section id="sv-intro" class="clip" data-start="0" data-duration="5.00" data-track-index="1">
+      <div id="sv-intro-txt">
+        <div id="sv-intro-k">📋 SURVEY · GOOGLE FORM</div>
+        <div id="sv-intro-h">Kami tanya <em>29</em> orang.</div>
+        <div id="sv-intro-s">“Understanding FOMO: Public Opinion Survey”<br>10 soalan tentang trend, viral &amp; beli-belah.</div>
+      </div>
+      <div id="sv-phone"><div id="sv-phone-in" style="position:absolute;inset:0"></div></div>
+    </section>
+    <video id="sv-screen" class="clip" src="assets/video/survey-screen.mp4" muted playsinline
+      data-start="0" data-duration="5.00" data-media-start="23" data-track-index="2"
+      style="position:absolute; left:1240px; top:70px; width:430px; height:930px; border-radius:58px; object-fit:cover; z-index:5"></video>
+    
+    <section id="sv-card0" class="clip card" data-start="5.00" data-duration="7.20" data-track-index="1">
+      <div class="inner" id="sv-in0">
+        <div class="kicker">📋 DAPATAN SURVEY · SOALAN 7 DARIPADA 10</div>
+        <div class="left">
+          <div class="q" id="sv-q0">Pernahkah anda mula mahukan sesuatu selepas melihat orang lain memilikinya?</div>
+          <div class="big"><span id="sv-big0">0</span><small>%</small></div>
+          <div class="biglabel" id="sv-bl0">pernah mula mahukan sesuatu<br>sebab <b>orang lain ada</b></div>
+          <div class="sticker" id="sv-st0" style="--sc:#FFD23F"><span class="emo">😳</span>WOW!</div>
+        </div>
+        <div class="bars">
+        <div class="row">
+          <div class="rlabel">Tidak pernah</div>
+          <div class="rtrack"><div class="rfill" id="sv-f0-0" data-pct="13.8"></div></div>
+          <div class="rval" id="sv-v0-0">0%</div>
+        </div>
+        <div class="row on">
+          <div class="rlabel">Jarang</div>
+          <div class="rtrack"><div class="rfill" id="sv-f0-1" data-pct="20.7"></div></div>
+          <div class="rval" id="sv-v0-1">0%</div>
+        </div>
+        <div class="row on">
+          <div class="rlabel">Kadang-kadang</div>
+          <div class="rtrack"><div class="rfill" id="sv-f0-2" data-pct="65.5"></div></div>
+          <div class="rval" id="sv-v0-2">0%</div>
+        </div>
+        <div class="row">
+          <div class="rlabel">Kerap</div>
+          <div class="rtrack"><div class="rfill" id="sv-f0-3" data-pct="0.0"></div></div>
+          <div class="rval" id="sv-v0-3">0%</div>
+        </div>
+          <div class="n">n = 29 responden</div>
+        </div>
+      </div>
+    </section>
+    <section id="sv-card1" class="clip card" data-start="12.20" data-duration="7.20" data-track-index="1">
+      <div class="inner" id="sv-in1">
+        <div class="kicker">📋 DAPATAN SURVEY · SOALAN 1 DARIPADA 10</div>
+        <div class="left">
+          <div class="q" id="sv-q1">Bila nampak sesuatu barang sedang viral, apa yang biasanya terlintas dahulu?</div>
+          <div class="big"><span id="sv-big1">0</span><small>%</small></div>
+          <div class="biglabel" id="sv-bl1">terus tertanya:<br><b>“Apa yang istimewa sangat?”</b></div>
+          <div class="sticker" id="sv-st1" style="--sc:#7CC6FF"><span class="emo">🤔</span>HMMM...</div>
+        </div>
+        <div class="bars">
+        <div class="row">
+          <div class="rlabel">Memang kena dengan minat saya</div>
+          <div class="rtrack"><div class="rfill" id="sv-f1-0" data-pct="3.4"></div></div>
+          <div class="rval" id="sv-v1-0">0%</div>
+        </div>
+        <div class="row on">
+          <div class="rlabel">Apa yang istimewa sangat barang ni?</div>
+          <div class="rtrack"><div class="rfill" id="sv-f1-1" data-pct="55.2"></div></div>
+          <div class="rval" id="sv-v1-1">0%</div>
+        </div>
+        <div class="row">
+          <div class="rlabel">Ramai dah ada, saya pun nak</div>
+          <div class="rtrack"><div class="rfill" id="sv-f1-2" data-pct="6.9"></div></div>
+          <div class="rval" id="sv-v1-2">0%</div>
+        </div>
+        <div class="row">
+          <div class="rlabel">Viral pun belum tentu saya perlukan</div>
+          <div class="rtrack"><div class="rfill" id="sv-f1-3" data-pct="34.5"></div></div>
+          <div class="rval" id="sv-v1-3">0%</div>
+        </div>
+          <div class="n">n = 29 responden</div>
+        </div>
+      </div>
+    </section>
+    <section id="sv-card2" class="clip card" data-start="19.40" data-duration="7.20" data-track-index="1">
+      <div class="inner" id="sv-in2">
+        <div class="kicker">📋 DAPATAN SURVEY · SOALAN 3 DARIPADA 10</div>
+        <div class="left">
+          <div class="q" id="sv-q2">Apa yang paling kuat membuatkan anda mahu mencuba sesuatu trend?</div>
+          <div class="big"><span id="sv-big2">0</span><small>%</small></div>
+          <div class="biglabel" id="sv-bl2">terpengaruh sebab tengok<br><b>review berulang kali</b></div>
+          <div class="sticker" id="sv-st2" style="--sc:#FF3D57"><span class="emo">📱</span>ALGORITMA!</div>
+        </div>
+        <div class="bars">
+        <div class="row">
+          <div class="rlabel">Barang itu sesuai dengan keperluan saya</div>
+          <div class="rtrack"><div class="rfill" id="sv-f2-0" data-pct="31.0"></div></div>
+          <div class="rval" id="sv-v2-0">0%</div>
+        </div>
+        <div class="row on">
+          <div class="rlabel">Melihat review menarik berulang kali</div>
+          <div class="rtrack"><div class="rfill" id="sv-f2-1" data-pct="37.9"></div></div>
+          <div class="rval" id="sv-v2-1">0%</div>
+        </div>
+        <div class="row">
+          <div class="rlabel">Ajakan rakan atau keluarga</div>
+          <div class="rtrack"><div class="rfill" id="sv-f2-2" data-pct="3.4"></div></div>
+          <div class="rval" id="sv-v2-2">0%</div>
+        </div>
+        <div class="row">
+          <div class="rlabel">Saya biasanya tidak terpengaruh dengan trend</div>
+          <div class="rtrack"><div class="rfill" id="sv-f2-3" data-pct="27.6"></div></div>
+          <div class="rval" id="sv-v2-3">0%</div>
+        </div>
+          <div class="n">n = 29 responden</div>
+        </div>
+      </div>
+    </section>
+    <section id="sv-card3" class="clip card" data-start="26.60" data-duration="7.20" data-track-index="1">
+      <div class="inner" id="sv-in3">
+        <div class="kicker">📋 DAPATAN SURVEY · SOALAN 6 DARIPADA 10</div>
+        <div class="left">
+          <div class="q" id="sv-q3">Jika barang viral melebihi bajet anda, apakah tindakan yang paling mungkin anda ambil?</div>
+          <div class="big"><span id="sv-big3">0</span><small>%</small></div>
+          <div class="biglabel" id="sv-bl3"><b>tak terus beli</b> bila<br>barang viral lebih bajet</div>
+          <div class="sticker" id="sv-st3" style="--sc:#2EE6A6"><span class="emo">✅</span>BIJAK!</div>
+        </div>
+        <div class="bars">
+        <div class="row on">
+          <div class="rlabel">Tidak membelinya</div>
+          <div class="rtrack"><div class="rfill" id="sv-f3-0" data-pct="48.3"></div></div>
+          <div class="rval" id="sv-v3-0">0%</div>
+        </div>
+        <div class="row on">
+          <div class="rlabel">Menabung dahulu sebelum membeli</div>
+          <div class="rtrack"><div class="rfill" id="sv-f3-1" data-pct="17.2"></div></div>
+          <div class="rval" id="sv-v3-1">0%</div>
+        </div>
+        <div class="row on">
+          <div class="rlabel">Mencari pilihan lebih murah dengan fungsi serupa</div>
+          <div class="rtrack"><div class="rfill" id="sv-f3-2" data-pct="31.0"></div></div>
+          <div class="rval" id="sv-v3-2">0%</div>
+        </div>
+        <div class="row">
+          <div class="rlabel">Membeli segera melalui ansuran atau pinjaman</div>
+          <div class="rtrack"><div class="rfill" id="sv-f3-3" data-pct="3.4"></div></div>
+          <div class="rval" id="sv-v3-3">0%</div>
+        </div>
+          <div class="n">n = 29 responden</div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  function countUp(sel, to, at, dur, dec) {
+    const o = { v: 0 };
+    const el = document.querySelector(sel);
+    tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "expo.out",
+      onUpdate: () => { el.textContent = dec ? (o.v.toFixed(1).replace(/\.0$/, "") + "%") : Math.round(o.v); } }, at);
+  }
+  tl.fromTo("#sv-intro-k", {opacity:0}, {opacity:1, duration:0.3}, 0.15);
+  tl.fromTo("#sv-intro-h", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 0.3);
+  tl.fromTo("#sv-intro-s", {opacity:0, y:20}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 0.7);
+  tl.fromTo("#sv-phone", {opacity:0, y:80, rotation:6}, {opacity:1, y:0, rotation:0, duration:0.8, ease:"expo.out"}, 0.2);
+  tl.fromTo("#sv-screen", {opacity:0}, {opacity:1, duration:0.6}, 0.5);
+  tl.to("#sv-intro-txt", {opacity:0, filter:"blur(10px)", duration:0.22, ease:"power2.in"}, 4.74);
+  tl.to("#sv-phone", {opacity:0, x:200, duration:0.25, ease:"power3.in"}, 4.72);
+  tl.to("#sv-screen", {opacity:0, duration:0.2}, 4.75);
+  
+  tl.fromTo("#sv-in0", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.35, ease:"power3.out"}, 5.02);
+  tl.fromTo("#sv-q0", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 5.10);
+  tl.fromTo("#sv-f0-0", {scaleX:0}, {scaleX:0.1379, duration:0.9, ease:"expo.out"}, 5.50);
+  countUp("#sv-v0-0", 13.8, 5.50, 0.9, true);
+  tl.fromTo("#sv-f0-1", {scaleX:0}, {scaleX:0.2069, duration:0.9, ease:"expo.out"}, 5.62);
+  countUp("#sv-v0-1", 20.7, 5.62, 0.9, true);
+  tl.fromTo("#sv-f0-2", {scaleX:0}, {scaleX:0.6552, duration:0.9, ease:"expo.out"}, 5.74);
+  countUp("#sv-v0-2", 65.5, 5.74, 0.9, true);
+  tl.fromTo("#sv-f0-3", {scaleX:0}, {scaleX:0.0060, duration:0.9, ease:"expo.out"}, 5.86);
+  countUp("#sv-v0-3", 0.0, 5.86, 0.9, true);
+  tl.fromTo("#sv-big0", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.6)"}, 6.40);
+  countUp("#sv-big0", 86, 6.40, 1.1, false);
+  tl.fromTo("#sv-bl0", {opacity:0, y:16}, {opacity:1, y:0, duration:0.45, ease:"power3.out"}, 6.90);
+  tl.fromTo("#sv-st0", {opacity:0, scale:0.2, rotation:-25}, {opacity:1, scale:1, rotation:-8, duration:0.55, ease:"back.out(2.2)"}, 7.70);
+  tl.to("#sv-in0", {opacity:0, filter:"blur(10px)", duration:0.22, ease:"power2.in"}, 11.94);
+  tl.fromTo("#sv-in1", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.35, ease:"power3.out"}, 12.22);
+  tl.fromTo("#sv-q1", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 12.30);
+  tl.fromTo("#sv-f1-0", {scaleX:0}, {scaleX:0.0345, duration:0.9, ease:"expo.out"}, 12.70);
+  countUp("#sv-v1-0", 3.4, 12.70, 0.9, true);
+  tl.fromTo("#sv-f1-1", {scaleX:0}, {scaleX:0.5517, duration:0.9, ease:"expo.out"}, 12.82);
+  countUp("#sv-v1-1", 55.2, 12.82, 0.9, true);
+  tl.fromTo("#sv-f1-2", {scaleX:0}, {scaleX:0.0690, duration:0.9, ease:"expo.out"}, 12.94);
+  countUp("#sv-v1-2", 6.9, 12.94, 0.9, true);
+  tl.fromTo("#sv-f1-3", {scaleX:0}, {scaleX:0.3448, duration:0.9, ease:"expo.out"}, 13.06);
+  countUp("#sv-v1-3", 34.5, 13.06, 0.9, true);
+  tl.fromTo("#sv-big1", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.6)"}, 13.60);
+  countUp("#sv-big1", 55, 13.60, 1.1, false);
+  tl.fromTo("#sv-bl1", {opacity:0, y:16}, {opacity:1, y:0, duration:0.45, ease:"power3.out"}, 14.10);
+  tl.fromTo("#sv-st1", {opacity:0, scale:0.2, rotation:-25}, {opacity:1, scale:1, rotation:-8, duration:0.55, ease:"back.out(2.2)"}, 14.90);
+  tl.to("#sv-in1", {opacity:0, filter:"blur(10px)", duration:0.22, ease:"power2.in"}, 19.14);
+  tl.fromTo("#sv-in2", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.35, ease:"power3.out"}, 19.42);
+  tl.fromTo("#sv-q2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 19.50);
+  tl.fromTo("#sv-f2-0", {scaleX:0}, {scaleX:0.3103, duration:0.9, ease:"expo.out"}, 19.90);
+  countUp("#sv-v2-0", 31.0, 19.90, 0.9, true);
+  tl.fromTo("#sv-f2-1", {scaleX:0}, {scaleX:0.3793, duration:0.9, ease:"expo.out"}, 20.02);
+  countUp("#sv-v2-1", 37.9, 20.02, 0.9, true);
+  tl.fromTo("#sv-f2-2", {scaleX:0}, {scaleX:0.0345, duration:0.9, ease:"expo.out"}, 20.14);
+  countUp("#sv-v2-2", 3.4, 20.14, 0.9, true);
+  tl.fromTo("#sv-f2-3", {scaleX:0}, {scaleX:0.2759, duration:0.9, ease:"expo.out"}, 20.26);
+  countUp("#sv-v2-3", 27.6, 20.26, 0.9, true);
+  tl.fromTo("#sv-big2", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.6)"}, 20.80);
+  countUp("#sv-big2", 38, 20.80, 1.1, false);
+  tl.fromTo("#sv-bl2", {opacity:0, y:16}, {opacity:1, y:0, duration:0.45, ease:"power3.out"}, 21.30);
+  tl.fromTo("#sv-st2", {opacity:0, scale:0.2, rotation:-25}, {opacity:1, scale:1, rotation:-8, duration:0.55, ease:"back.out(2.2)"}, 22.10);
+  tl.to("#sv-in2", {opacity:0, filter:"blur(10px)", duration:0.22, ease:"power2.in"}, 26.34);
+  tl.fromTo("#sv-in3", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.35, ease:"power3.out"}, 26.62);
+  tl.fromTo("#sv-q3", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"expo.out"}, 26.70);
+  tl.fromTo("#sv-f3-0", {scaleX:0}, {scaleX:0.4828, duration:0.9, ease:"expo.out"}, 27.10);
+  countUp("#sv-v3-0", 48.3, 27.10, 0.9, true);
+  tl.fromTo("#sv-f3-1", {scaleX:0}, {scaleX:0.1724, duration:0.9, ease:"expo.out"}, 27.22);
+  countUp("#sv-v3-1", 17.2, 27.22, 0.9, true);
+  tl.fromTo("#sv-f3-2", {scaleX:0}, {scaleX:0.3103, duration:0.9, ease:"expo.out"}, 27.34);
+  countUp("#sv-v3-2", 31.0, 27.34, 0.9, true);
+  tl.fromTo("#sv-f3-3", {scaleX:0}, {scaleX:0.0345, duration:0.9, ease:"expo.out"}, 27.46);
+  countUp("#sv-v3-3", 3.4, 27.46, 0.9, true);
+  tl.fromTo("#sv-big3", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.6)"}, 28.00);
+  countUp("#sv-big3", 97, 28.00, 1.1, false);
+  tl.fromTo("#sv-bl3", {opacity:0, y:16}, {opacity:1, y:0, duration:0.45, ease:"power3.out"}, 28.50);
+  tl.fromTo("#sv-st3", {opacity:0, scale:0.2, rotation:-25}, {opacity:1, scale:1, rotation:-8, duration:0.55, ease:"back.out(2.2)"}, 29.30);
+  tl.to("#sv-in3", {opacity:0, filter:"blur(10px)", duration:0.22, ease:"power2.in"}, 33.54);
+  window.__timelines["survey"] = tl;
+  </script>
+</template>
